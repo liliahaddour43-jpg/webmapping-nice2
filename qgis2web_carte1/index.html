@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8" />
-<title>Carte</title>
+<title>Carte avec isochrones</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
@@ -16,11 +16,36 @@
 <div id="map"></div>
 
 <script>
+// Carte de base
 var map = L.map('map').setView([43.7, 7.25], 12);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© OpenStreetMap'
 }).addTo(map);
+
+// 🔴 AJOUT DE TES ISOCHRONES (GeoJSON)
+
+// 5 minutes
+fetch('layers/Isochrones5minespacevert_6.js')
+.then(response => response.json())
+.then(data => {
+    L.geoJSON(data, {color: 'green'}).addTo(map);
+});
+
+// 10 minutes
+fetch('layers/Isochrones10minespacevert_5.js')
+.then(response => response.json())
+.then(data => {
+    L.geoJSON(data, {color: 'orange'}).addTo(map);
+});
+
+// 15 minutes
+fetch('layers/Isochrones15minespacevert_4.js')
+.then(response => response.json())
+.then(data => {
+    L.geoJSON(data, {color: 'red'}).addTo(map);
+});
+
 </script>
 
 </body>
